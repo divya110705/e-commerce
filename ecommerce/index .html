@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Shop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand">My Shop</div>
+    <nav class="nav">
+      <a href="#" id="view-products">Products</a>
+      <a href="#" id="view-cart">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section id="products-view" class="view">
+      <h1>Products</h1>
+      <div id="product-grid" class="grid"></div>
+    </section>
+
+    <section id="cart-view" class="view hidden">
+      <h1>Your Cart</h1>
+      <div id="cart-items"></div>
+      <div class="cart-summary">
+        <div class="summary-line">
+          <span>Subtotal</span><span id="subtotal">₹0.00</span>
+        </div>
+        <div class="summary-line">
+          <span>Tax (5%)</span><span id="tax">₹0.00</span>
+        </div>
+        <div class="summary-line total">
+          <span>Total</span><span id="total">₹0.00</span>
+        </div>
+        <button id="checkout-btn" class="btn primary">Checkout</button>
+        <button id="clear-cart-btn" class="btn danger">Clear cart</button>
+      </div>
+    </section>
+    <section id="checkout-view" class="view hidden">
+      <h1>Checkout</h1>
+      <form id="checkout-form" class="form">
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input id="name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" required />
+        </div>
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" required></textarea>
+        </div>
+        <button type="submit" class="btn primary">Place order</button>
+        <button type="button" id="back-to-cart" class="btn">Back to cart</button>
+      </form>
+      <div id="order-status" class="notice hidden"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> My Shop</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
